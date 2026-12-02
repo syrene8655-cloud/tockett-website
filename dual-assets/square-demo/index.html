@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Square Clock · Interactive Studio Showcase</title>
+<meta name="description" content="Embedded interactive Square Clock studio preview component for Tockett.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;overflow:hidden;background:#161817;color:#eceae2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
+.studio{
+  width:100%;height:100%;
+  display:grid;grid-template-columns:1.18fr 0.82fr;align-items:center;
+  padding:5% 5.5%;gap:4%;
+  background:radial-gradient(circle at 33% 46%, #2b302d 0%, #191c1b 52%, #121413 100%);
+}
+.hero-wrap{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;
+}
+.clock-stage{
+  position:relative;
+  width:min(86%, 84vh);
+  aspect-ratio:1/1;
+  filter:drop-shadow(0 24px 36px rgba(0,0,0,.58)) drop-shadow(0 6px 12px rgba(0,0,0,.35));
+  transition:transform .32s cubic-bezier(.16,1,.3,1), opacity .22s ease;
+}
+.clock-stage.switching{transform:scale(.955);opacity:.65}
+.clock-dial{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.clock-svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.clock-hub{position:absolute;width:9.275%;height:9.275%;transform:translate(-50%,-50%);object-fit:contain;display:block;pointer-events:none}
+.bauhaus-date{
+  position:absolute;left:50%;top:64.3%;transform:translate(-50%,-50%);
+  display:flex;gap:1.5%;width:22.4%;height:9.1%;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.bauhaus-date span{
+  flex:1;height:100%;display:flex;align-items:center;justify-content:center;
+  font-family:"DIN Condensed","SF Pro Display","Helvetica Neue",sans-serif;font-weight:700;
+  color:#edeae0;letter-spacing:.02em;font-size:clamp(10px, 4.35vh, 27px);
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+}
+.jade-date{
+  position:absolute;left:50%;top:63.8%;transform:translate(-50%,-50%);
+  font-family:"SF Pro Display","Helvetica Neue",sans-serif;font-weight:700;
+  color:#252826;font-size:clamp(7px, 2.35vh, 16px);pointer-events:none;
+}
+.panel{
+  display:flex;flex-direction:column;justify-content:center;gap:clamp(10px, 3.2vh, 20px);
+  min-width:0;
+}
+.meta{display:flex;flex-direction:column;gap:4px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  font-size:clamp(9px, 2.4vh, 12px);letter-spacing:.14em;color:#a9aea8;text-transform:uppercase;
+}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:#e64c27;display:inline-block}
+.face-name{
+  font-size:clamp(15px, 4.6vh, 25px);font-weight:600;line-height:1.18;color:#f4f1e8;letter-spacing:-.01em;
+}
+.face-material{
+  font-size:clamp(10px, 2.6vh, 13px);line-height:1.45;color:#9da39d;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:clamp(6px, 2vh, 11px);
+}
+.thumb-btn{
+  position:relative;aspect-ratio:1/1;border-radius:12px;
+  background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.09);
+  padding:8%;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:transform .2s cubic-bezier(.16,1,.3,1), border-color .2s ease, background .2s ease;
+}
+.thumb-btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.24)}
+.thumb-btn[aria-pressed="true"]{
+  background:rgba(241,237,219,.12);border-color:#e64c27;
+  box-shadow:0 0 0 1px rgba(230,76,39,.4), 0 8px 18px rgba(0,0,0,.32);
+}
+.thumb-btn img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.thumb-btn:focus-visible{outline:2px solid #ff973d;outline-offset:2px}
+.hint{
+  font-size:clamp(9px, 2.1vh, 11px);color:#7b817c;letter-spacing:.03em;
+}
+@media (max-width:480px){
+  .studio{grid-template-columns:1.02fr 0.98fr;padding:4% 4.5%;gap:3.5%}
+  .clock-stage{width:min(92%, 82vh)}
+  .panel{gap:8px}
+  .face-material,.hint{display:none}
+  .grid{gap:6px}
+  .thumb-btn{border-radius:9px;padding:7%}
+}
+</style>
+</head>
+<body>
+<div class="studio">
+  <div class="hero-wrap">
+    <div class="clock-stage" id="stage" aria-live="polite">
+      <img class="clock-dial" id="dialImg" alt="" decoding="async">
+      <div class="bauhaus-date" id="bauhausDate" hidden><span id="wdText">TUE</span><span id="dayText">02</span></div>
+      <div class="jade-date" id="jadeDate" hidden>02</div>
+      <svg class="clock-svg" id="handsSvg" viewBox="0 0 345 345" aria-hidden="true"></svg>
+      <img class="clock-hub" id="hubImg" alt="" aria-hidden="true" hidden>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="meta">
+      <span class="eyebrow"><i></i><span id="codeLabel">NO.01 · 17 FACES</span></span>
+      <h1 class="face-name" id="nameLabel">Bauhaus Aluminum</h1>
+      <p class="face-material" id="matLabel">Brushed alloy · Hex bolts · Live flip date</p>
+    </div>
+    <div class="grid" id="picker" role="group" aria-label="Switch clock face"></div>
+    <div class="hint" id="hintLabel">Live local time · Click a clock to switch</div>
+  </div>
+</div>
+<script>
+(() => {
+  const lang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  const FACES = [
+    {
+      id: 'no01', code: 'NO.01', ax: 172.36, ay: 172.78, hasHub: true, liveHands: true, dateMode: 'bauhaus',
+      en: ['Bauhaus Aluminum', 'Brushed aluminum · 4 hex bolts · Live flip date'],
+      zh: ['银铝网格', '拉丝铝合金 · 四角内六角螺丝 · 翻页日历'],
+      hands: {
+        h: { len: 72, tail: 18, w: 7.4, color: '#2b3033', round: true },
+        m: { len: 106, tail: 20, w: 5.8, color: '#2b3033', round: true },
+        s: { len: 112, tail: 32, w: 2.1, color: '#e64c27', dotAt: -32, dotR: 4.0 }
+      }
+    },
+    {
+      id: 'no11', code: 'NO.11', ax: 172.36, ay: 169.61, hasHub: true, liveHands: true, dateMode: null,
+      en: ['Emerald Resin', 'Translucent green casing · Brushed copper core'],
+      zh: ['透明绿橙', '透绿琥珀外壳 · 拉丝橙铜内盘 · 立体浮雕数字'],
+      hands: {
+        h: { len: 68, tail: 16, w: 8.8, color: '#f3f4f2', round: true },
+        m: { len: 100, tail: 18, w: 6.8, color: '#f3f4f2', round: true },
+        s: { len: 108, tail: 26, w: 2.1, color: '#ee5423' }
+      }
+    },
+    {
+      id: 'no09', code: 'NO.09', ax: 173.05, ay: 173.33, hasHub: true, liveHands: true, dateMode: 'jade',
+      en: ['Mint Jade Vinyl', 'Concentric vinyl grooves · Raised white numerals'],
+      zh: ['透绿黑胶', '同心圆黑胶纹路 · 立体白字 · 橙色时针'],
+      hands: {
+        h: { len: 68, tail: 14, w: 9.2, color: '#ee5b2b', round: true },
+        m: { len: 98, tail: 14, w: 7.2, color: '#f7f8f6', round: true },
+        s: { len: 106, tail: 26, w: 2.0, color: '#9ea5a3', ringAt: 94, ringR: 5.0 }
+      }
+    },
+    {
+      id: 'no14', code: 'NO.14', ax: 173.58, ay: 186.06, hasHub: true, liveHands: true, dateMode: null,
+      en: ['Walnut Owl', 'Carved dark walnut · Maple dial · Wooden hands'],
+      zh: ['胡桃木猫头鹰', '实木雕刻纹理 · 枫木表盘 · 摇摆羽尾'],
+      hands: {
+        h: { len: 38, tail: 10, w: 6.4, color: '#53291b', round: true },
+        m: { len: 54, tail: 11, w: 5.0, color: '#53291b', round: true },
+        s: null
+      }
+    },
+    {
+      id: 'no12', code: 'NO.12', ax: 172.64, ay: 132.88, hasHub: true, liveHands: true, dateMode: null,
+      en: ['Kissing Cats', 'Distressed sage tinplate · Vintage pendulum scene'],
+      zh: ['亲吻猫铁皮钟', '做旧豆绿铁皮壳 · 复古双猫摇摆画窗'],
+      hands: {
+        h: { len: 48, tail: 10, w: 5.8, color: '#222220', round: true },
+        m: { len: 74, tail: 12, w: 4.5, color: '#222220', round: true },
+        s: { len: 78, tail: 24, w: 1.8, color: '#d8382c' }
+      }
+    },
+    {
+      id: 'no03', code: 'NO.03', ax: 172.5, ay: 172.5, hasHub: false, liveHands: false, dateMode: null,
+      en: ['Space Ball Drum', 'Warm matte ivory · Curved glass mechanical drum'],
+      zh: ['胶囊滚筒', '暖白磨砂机身 · 弧面玻璃滚筒刻度'],
+      hands: null
+    }
+  ];
+
+  const stage = document.getElementById('stage');
+  const dialImg = document.getElementById('dialImg');
+  const hubImg = document.getElementById('hubImg');
+  const handsSvg = document.getElementById('handsSvg');
+  const bauhausDate = document.getElementById('bauhausDate');
+  const wdText = document.getElementById('wdText');
+  const dayText = document.getElementById('dayText');
+  const jadeDate = document.getElementById('jadeDate');
+  const codeLabel = document.getElementById('codeLabel');
+  const nameLabel = document.getElementById('nameLabel');
+  const matLabel = document.getElementById('matLabel');
+  const hintLabel = document.getElementById('hintLabel');
+  const picker = document.getElementById('picker');
+
+  hintLabel.textContent = lang === 'zh' ? '真实本地走时 · 点击切换 6 款代表表盘' : 'Live local time · Tap to inspect 6 signature faces';
+  picker.setAttribute('aria-label', lang === 'zh' ? '切换方形钟表盘' : 'Switch clock face');
+
+  let current = FACES[0];
+  let gH = null, gM = null, gS = null;
+
+  function svgEl(tag, attrs) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  }
+
+  function buildHands(face) {
+    handsSvg.innerHTML = '';
+    gH = gM = gS = null;
+    if (!face.liveHands || !face.hands) return;
+    const defs = svgEl('defs', {});
+    const flt = svgEl('filter', { id: 'hs', filterUnits: 'userSpaceOnUse', x: '0', y: '0', width: '345', height: '345' });
+    flt.append(svgEl('feDropShadow', { dx: '0', dy: '2.2', stdDeviation: '2.1', 'flood-color': '#000', 'flood-opacity': '.36' }));
+    defs.append(flt);
+    handsSvg.append(defs);
+
+    const makeGroup = (cfg) => {
+      if (!cfg) return null;
+      const g = svgEl('g', { filter: 'url(#hs)' });
+      g.append(svgEl('line', {
+        x1: face.ax, y1: face.ay + cfg.tail, x2: face.ax, y2: face.ay - cfg.len,
+        stroke: cfg.color, 'stroke-width': cfg.w, 'stroke-linecap': cfg.round ? 'round' : 'butt'
+      }));
+      if (cfg.dotAt !== undefined) {
+        g.append(svgEl('circle', { cx: face.ax, cy: face.ay - cfg.dotAt, r: cfg.dotR, fill: cfg.color }));
+      }
+      if (cfg.ringAt !== undefined) {
+        g.append(svgEl('circle', { cx: face.ax, cy: face.ay - cfg.ringAt, r: cfg.ringR, fill: 'none', stroke: cfg.color, 'stroke-width': cfg.w }));
+      }
+      handsSvg.append(g);
+      return g;
+    };
+    gH = makeGroup(face.hands.h);
+    gM = makeGroup(face.hands.m);
+    gS = makeGroup(face.hands.s);
+  }
+
+  function selectFace(face, animate = true) {
+    current = face;
+    if (animate) {
+      stage.classList.add('switching');
+      setTimeout(() => stage.classList.remove('switching'), 160);
+    }
+    dialImg.src = `./${face.id}-dial.webp`;
+    dialImg.alt = face[lang][0];
+    if (face.hasHub) {
+      hubImg.hidden = false;
+      hubImg.src = `./${face.id}-hub.webp`;
+      hubImg.style.left = `${(face.ax / 345) * 100}%`;
+      hubImg.style.top = `${(face.ay / 345) * 100}%`;
+    } else {
+      hubImg.hidden = true;
+    }
+    bauhausDate.hidden = face.dateMode !== 'bauhaus';
+    jadeDate.hidden = face.dateMode !== 'jade';
+    codeLabel.textContent = lang === 'zh' ? `${face.code} · 17 款表盘` : `${face.code} · 17 FACES`;
+    nameLabel.textContent = face[lang][0];
+    matLabel.textContent = face[lang][1];
+    buildHands(face);
+    [...picker.children].forEach((b, i) => b.setAttribute('aria-pressed', String(FACES[i].id === face.id)));
+    tick();
+  }
+
+  FACES.forEach((face) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'thumb-btn';
+    btn.title = `${face.code} · ${face[lang][0]}`;
+    btn.setAttribute('aria-label', `${face.code} ${face[lang][0]}`);
+    const img = document.createElement('img');
+    img.src = `./${face.id}-thumb.webp`;
+    img.alt = '';
+    btn.append(img);
+    btn.addEventListener('click', () => selectFace(face, true));
+    picker.append(btn);
+  });
+
+  const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  function tick() {
+    const now = new Date();
+    const s = now.getSeconds() + now.getMilliseconds() / 1000;
+    const m = now.getMinutes() + s / 60;
+    const h = (now.getHours() % 12) + m / 60;
+    const { ax, ay } = current;
+    if (gH) gH.setAttribute('transform', `rotate(${(h * 30).toFixed(2)} ${ax} ${ay})`);
+    if (gM) gM.setAttribute('transform', `rotate(${(m * 6).toFixed(2)} ${ax} ${ay})`);
+    if (gS) gS.setAttribute('transform', `rotate(${(Math.floor(s) * 6).toFixed(2)} ${ax} ${ay})`);
+    const dd = String(now.getDate()).padStart(2, '0');
+    wdText.textContent = DAYS[now.getDay()];
+    dayText.textContent = dd;
+    jadeDate.textContent = dd;
+  }
+
+  selectFace(FACES[0], false);
+  let visible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) tick(); }, { threshold: 0.05 }).observe(document.body);
+  }
+  setInterval(() => { if (visible && !document.hidden) tick(); }, 1000);
+})();
+</script>
+</body>
+</html>

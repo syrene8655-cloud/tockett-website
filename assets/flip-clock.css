@@ -1,0 +1,1300 @@
+/* Tockett Online Flip Clock — Airport Split-Flap Web Tool
+ * Follows Tockett default surface #141414 (RGB 20,20,20) and Airport Board visual craft.
+ */
+
+.flip-tool-page {
+  --fc-bg: #141414;
+  --fc-chassis: #080808;
+  --fc-tile-top: #212121;
+  --fc-tile-bottom: #1d1d1d;
+  --fc-tile-border: rgba(255, 255, 255, 0.065);
+  --fc-ink: #ebe8db;
+  --fc-amber: #d98740;
+  --fc-amber-bright: #ff973d;
+  --fc-muted: #9a988f;
+  --fc-control-bg: #1b1b1b;
+  --fc-control-hover: #262626;
+  --fc-control-border: rgba(235, 232, 219, 0.12);
+  --fc-green: #5cd194;
+  background: #ffffff;
+}
+
+/* Override masthead subtle seam when directly above dark clock stage */
+.flip-tool-page .masthead {
+  background: #0b0b0b;
+  border-bottom: 1px solid rgba(235, 232, 219, 0.08);
+}
+
+/* Main full-bleed first-screen stage */
+.fc-stage {
+  position: relative;
+  width: 100%;
+  min-height: calc(100svh - 80px);
+  background: var(--fc-bg);
+  color: var(--fc-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 3vh, 34px) clamp(16px, 4vw, 48px) clamp(20px, 3vh, 32px);
+  gap: clamp(18px, 3vh, 32px);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Subtle ambient mechanical sheen on top edge only — keeps true #141414 base */
+.fc-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 45% at 50% 44%,
+    rgba(255, 255, 255, 0.025) 0%,
+    rgba(20, 20, 20, 0) 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fc-stage > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Native Fullscreen & CSS Pseudo-Fullscreen fallback */
+.fc-stage:fullscreen,
+.fc-stage:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  background: var(--fc-bg);
+  padding: clamp(24px, 4vh, 48px) clamp(20px, 5vw, 64px);
+}
+
+.fc-stage.is-pseudo-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100dvh;
+  background: var(--fc-bg);
+  padding: clamp(20px, 4vh, 44px) clamp(16px, 4vw, 56px);
+}
+
+.fc-stage.is-fullscreen .fc-scroll-cue {
+  display: none;
+}
+
+/* Idle UI dimming in fullscreen mode */
+.fc-stage.is-fullscreen.is-idle {
+  cursor: none;
+}
+
+.fc-stage.is-fullscreen.is-idle .fc-status-bar,
+.fc-stage.is-fullscreen.is-idle .fc-dock-wrap {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fc-status-bar,
+.fc-dock-wrap {
+  transition: opacity 0.35s ease;
+}
+
+/* Top airport-board metadata bar */
+.fc-status-bar {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fc-muted);
+}
+
+.fc-status-left,
+.fc-status-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fc-dn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: #1b1b1b;
+  border: 1px solid rgba(217, 135, 64, 0.25);
+  color: var(--fc-amber);
+  flex: none;
+}
+
+.fc-dn-icon svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.fc-city-label {
+  color: var(--fc-ink);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.fc-utc-badge {
+  color: var(--fc-amber);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.fc-status-sep {
+  opacity: 0.35;
+}
+
+.fc-date-readout {
+  font-variant-numeric: tabular-nums;
+  color: var(--fc-muted);
+}
+
+.fc-wakelock-pill {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(92, 209, 148, 0.12);
+  border: 1px solid rgba(92, 209, 148, 0.3);
+  color: var(--fc-green);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.fc-wakelock-pill.is-active {
+  display: inline-flex;
+}
+
+.fc-wakelock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fc-green);
+}
+
+.fc-bird-pill {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(244, 103, 12, 0.16);
+  border: 1px solid rgba(244, 103, 12, 0.45);
+  color: #ff9c52;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.fc-bird-pill.is-active {
+  display: inline-flex;
+}
+
+/* Center clock assembly */
+.fc-board-wrap {
+  width: 100%;
+  max-width: 1240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  gap: 18px;
+}
+
+.fc-board {
+  --card-w: clamp(92px, 23vw, 316px);
+  --card-h: calc(var(--card-w) * 208 / 260);
+  --bezel-pad: clamp(5px, 0.7vw, 9px);
+  --group-gap: clamp(10px, 2vw, 28px);
+  --tile-radius: clamp(8px, 1.15vw, 15px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--group-gap);
+  user-select: none;
+  max-width: 100%;
+}
+
+/* Larger scale when only 2 cards are visible (seconds hidden OR focus < 60m) */
+.fc-board.is-compact {
+  --card-w: clamp(132px, 31vw, 412px);
+}
+
+/* Slightly larger in fullscreen */
+.fc-stage.is-fullscreen .fc-board {
+  --card-w: clamp(110px, 26vw, 376px);
+}
+
+.fc-stage.is-fullscreen .fc-board.is-compact {
+  --card-w: clamp(150px, 35vw, 472px);
+}
+
+.fc-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.fc-group[hidden] {
+  display: none;
+}
+
+.fc-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(217, 135, 64, 0.78);
+  line-height: 1;
+}
+
+.fc-pair {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--bezel-pad);
+  border-radius: calc(var(--tile-radius) + 5px);
+  background: var(--fc-chassis);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.06),
+    0 22px 44px rgba(0, 0, 0, 0.55);
+}
+
+.fc-pair--interactive {
+  cursor: pointer;
+}
+
+/* Cuckoo bird animation overlay — exact 1:1 pixel match to the .fc-tile flip plate (260:208 = 5:4)
+ * Transparent background + CuckooDoorPose cutout exposes the live digit card cleanly during open/close. */
+.fc-bird-layer {
+  position: absolute;
+  inset: var(--bezel-pad);
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: var(--tile-radius);
+  background: transparent;
+  object-fit: fill;
+  z-index: 16;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fc-pair.is-bird-active .fc-bird-layer {
+  opacity: 1;
+}
+
+/* AM/PM indicator neatly tucked inside Hours pair */
+.fc-ampm {
+  position: absolute;
+  top: clamp(9px, 1.2vw, 16px);
+  left: clamp(10px, 1.4vw, 18px);
+  z-index: 12;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(10, 10, 10, 0.72);
+  border: 1px solid rgba(217, 135, 64, 0.35);
+  color: var(--fc-amber);
+  font-size: clamp(10px, 1.1vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.fc-ampm[hidden] {
+  display: none;
+}
+
+/* Colon separator dots */
+.fc-colon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.2vw, 30px);
+  padding-top: 20px; /* aligns with tiles below group label */
+}
+
+.fc-colon[hidden] {
+  display: none;
+}
+
+.fc-colon span {
+  display: block;
+  width: clamp(5px, 0.75vw, 11px);
+  height: clamp(5px, 0.75vw, 11px);
+  border-radius: 50%;
+  background: rgba(235, 232, 219, 0.62);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Unified 2-Digit Split-Flap Mechanical Card (260:208 matching Cuckoo bird chamber) */
+.fc-tile {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: var(--tile-radius);
+  overflow: hidden;
+  background: #0c0c0c;
+  perspective: calc(var(--card-h) * 8);
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+
+/* Center mechanical split slit */
+.fc-tile::before {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: clamp(2px, 0.25vw, 3px);
+  transform: translateY(-50%);
+  background: #060606;
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 1px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+/* Mechanical side hinge barrels matching Cuckoo bird chamber */
+.fc-tile::after {
+  content: "";
+  position: absolute;
+  z-index: 11;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 18%;
+  transform: translateY(-50%);
+  background:
+    linear-gradient(90deg, #060606 0, #1f1f1f 3px, #353535 5px, #0a0a0a 8px, transparent 8px) left center / 100% 100% no-repeat,
+    linear-gradient(270deg, #060606 0, #1f1f1f 3px, #353535 5px, #0a0a0a 8px, transparent 8px) right center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.fc-half,
+.fc-flap {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
+.fc-half--top,
+.fc-flap--top {
+  top: 0;
+  border-radius: var(--tile-radius) var(--tile-radius) 0 0;
+  background: linear-gradient(180deg, #262626 0%, var(--fc-tile-top) 60%, #1d1d1d 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.fc-half--bottom,
+.fc-flap--bottom {
+  bottom: 0;
+  border-radius: 0 0 var(--tile-radius) var(--tile-radius);
+  background: linear-gradient(180deg, #1a1a1a 0%, var(--fc-tile-bottom) 45%, #222222 100%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+.fc-half--top {
+  z-index: 1;
+}
+
+.fc-half--bottom {
+  z-index: 1;
+}
+
+.fc-flap--top {
+  z-index: 4;
+  transform-origin: 50% 100%;
+  transform: rotateX(0deg);
+  display: none;
+}
+
+.fc-flap--bottom {
+  z-index: 3;
+  transform-origin: 50% 0%;
+  transform: rotateX(90deg);
+  display: none;
+}
+
+/* Shade overlays during 3D mechanical fold */
+.fc-flap--top::after,
+.fc-flap--bottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.fc-flap--top::after {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.65));
+}
+
+.fc-flap--bottom::after {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05));
+}
+
+.fc-tile.is-flipping .fc-flap--top {
+  display: block;
+  animation: fc-flip-top 235ms cubic-bezier(0.37, 0.01, 0.94, 0.35) forwards;
+}
+
+.fc-tile.is-flipping .fc-flap--top::after {
+  animation: fc-shade-top 235ms ease-in forwards;
+}
+
+.fc-tile.is-flipping .fc-flap--bottom {
+  display: block;
+  animation: fc-flip-bottom 245ms cubic-bezier(0.15, 0.45, 0.28, 1) 225ms forwards;
+}
+
+.fc-tile.is-flipping .fc-flap--bottom::after {
+  animation: fc-shade-bottom 245ms ease-out 225ms forwards;
+}
+
+@keyframes fc-flip-top {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-90deg); }
+}
+
+@keyframes fc-flip-bottom {
+  0% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+@keyframes fc-shade-top {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes fc-shade-bottom {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* SVG Digit Container inside each half */
+.fc-glyph {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5% 6%;
+}
+
+.fc-half--top .fc-glyph,
+.fc-flap--top .fc-glyph {
+  top: 0;
+}
+
+.fc-half--bottom .fc-glyph,
+.fc-flap--bottom .fc-glyph {
+  top: -100%;
+}
+
+.fc-glyph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--fc-ink);
+}
+
+/* Focus timer progress bar & completion pulse */
+.fc-focus-progress {
+  width: min(560px, 84vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(235, 232, 219, 0.1);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.fc-focus-progress.is-visible {
+  opacity: 1;
+}
+
+.fc-focus-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--fc-amber), var(--fc-amber-bright));
+  transform-origin: left center;
+  transition: transform 0.35s linear;
+}
+
+.fc-focus-banner {
+  min-height: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--fc-amber);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.fc-focus-banner.is-visible {
+  opacity: 1;
+}
+
+.fc-board.is-done .fc-pair {
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(217, 135, 64, 0.55),
+    0 22px 44px rgba(0, 0, 0, 0.55);
+}
+
+/* Control Dock */
+.fc-dock-wrap {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Secondary Focus Timer Bar (visible only in Focus mode) */
+.fc-focus-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: rgba(27, 27, 27, 0.94);
+  border: 1px solid var(--fc-control-border);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.fc-focus-controls[hidden] {
+  display: none;
+}
+
+.fc-custom-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 6px;
+  border-left: 1px solid rgba(235, 232, 219, 0.12);
+}
+
+.fc-custom-input {
+  width: 60px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(235, 232, 219, 0.18);
+  background: #121212;
+  color: var(--fc-ink);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.fc-custom-input:focus-visible {
+  outline: 2px solid var(--fc-amber-bright);
+  outline-offset: 2px;
+}
+
+.fc-custom-unit {
+  font-size: 12px;
+  color: var(--fc-muted);
+}
+
+/* Main Control Bar */
+.fc-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 16px;
+  background: rgba(27, 27, 27, 0.92);
+  border: 1px solid var(--fc-control-border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  max-width: 100%;
+}
+
+.fc-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: #121212;
+  border: 1px solid rgba(235, 232, 219, 0.08);
+}
+
+.fc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--fc-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.fc-btn[hidden] {
+  display: none;
+}
+
+.fc-btn:hover {
+  background: var(--fc-control-hover);
+}
+
+.fc-btn:focus-visible,
+.fc-select:focus-visible {
+  outline: 2px solid var(--fc-amber-bright);
+  outline-offset: 2px;
+}
+
+.fc-btn[aria-pressed="true"],
+.fc-btn.is-active {
+  background: rgba(217, 135, 64, 0.18);
+  border-color: rgba(217, 135, 64, 0.48);
+  color: #f7ebd2;
+}
+
+.fc-seg .fc-btn {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 7px;
+  color: var(--fc-muted);
+}
+
+.fc-seg .fc-btn[aria-pressed="true"] {
+  background: #272727;
+  border-color: rgba(235, 232, 219, 0.16);
+  color: var(--fc-ink);
+}
+
+.fc-btn--primary {
+  background: var(--fc-amber);
+  color: #141414;
+  border-color: var(--fc-amber);
+}
+
+.fc-btn--primary .fc-kbd {
+  background: rgba(20, 20, 20, 0.16);
+  color: #141414;
+}
+
+.fc-btn--primary:hover {
+  background: var(--fc-amber-bright);
+  color: #141414;
+}
+
+.fc-btn--subtle {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(235, 232, 219, 0.1);
+}
+
+.fc-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  display: block;
+}
+
+.fc-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--fc-muted);
+  font-size: 10px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.fc-btn[aria-pressed="true"] .fc-kbd {
+  color: #f7ebd2;
+}
+
+.fc-bird-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: #121212;
+  border: 1px solid rgba(235, 232, 219, 0.08);
+}
+
+.fc-bird-group[hidden] {
+  display: none;
+}
+
+.fc-bird-group .fc-btn {
+  min-height: 34px;
+  padding: 0 9px;
+  border-radius: 7px;
+}
+
+.fc-bird-group .fc-btn[aria-pressed="true"] {
+  background: rgba(244, 103, 12, 0.18);
+  border-color: rgba(244, 103, 12, 0.45);
+  color: #ffd8b8;
+}
+
+.fc-bird-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fc-muted);
+  flex: none;
+}
+
+.fc-btn[aria-pressed="true"] .fc-bird-dot {
+  background: #f4670c;
+  box-shadow: 0 0 8px rgba(244, 103, 12, 0.65);
+}
+
+.fc-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(235, 232, 219, 0.12);
+  flex: none;
+}
+
+.fc-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.fc-select-wrap[hidden] {
+  display: none;
+}
+
+.fc-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 38px;
+  max-width: 210px;
+  padding: 0 30px 0 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(235, 232, 219, 0.12);
+  background: #121212;
+  color: var(--fc-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.fc-select-chevron {
+  position: absolute;
+  right: 10px;
+  width: 12px;
+  height: 12px;
+  color: var(--fc-muted);
+  pointer-events: none;
+}
+
+.fc-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--fc-muted);
+  text-decoration: none;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.fc-scroll-cue:hover {
+  opacity: 1;
+  color: var(--fc-ink);
+}
+
+/* Restrained App Conversion Bar directly below the dark clock stage */
+.fc-app-band {
+  width: 100%;
+  background: #1a1a1a;
+  border-top: 1px solid rgba(235, 232, 219, 0.08);
+  border-bottom: 1px solid rgba(235, 232, 219, 0.08);
+  color: var(--fc-ink);
+}
+
+.fc-app-inner {
+  width: min(1120px, calc(100% - 96px));
+  margin: 0 auto;
+  padding: 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.fc-app-copy {
+  max-width: 760px;
+}
+
+.fc-app-eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fc-amber);
+}
+
+.fc-app-text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--fc-ink);
+  font-weight: 500;
+}
+
+.fc-app-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+
+.fc-store-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 148px;
+  min-height: 44px;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.fc-store-link:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.fc-store-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 3 Horizontal Clock Skin Entry Cards */
+.fc-skins-section {
+  width: min(1120px, calc(100% - 96px));
+  margin: 48px auto 0;
+}
+
+.fc-skins-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+}
+
+.fc-skins-header h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.fc-skins-header p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.fc-skins-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.fc-skin-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #d6dbd5;
+  background: #ffffff;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.fc-skin-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--forest);
+  box-shadow: 0 10px 28px rgba(32, 56, 45, 0.08);
+}
+
+.fc-skin-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--fc-bg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fc-skin-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fc-skin-thumb--square {
+  padding: 16px;
+}
+
+.fc-skin-thumb--square img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.fc-skin-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fc-skin-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fc-skin-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Below-the-fold GEO / SEO content reading shell */
+.fc-reading-shell {
+  width: min(1120px, calc(100% - 96px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.fc-geo-summary {
+  max-width: 820px;
+  padding: 24px 28px;
+  border-radius: 14px;
+  background: var(--paper);
+  border-left: 3px solid var(--forest);
+  margin-bottom: 40px;
+}
+
+.fc-geo-summary h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fc-geo-summary p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.fc-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.fc-section-title {
+  margin: 0 0 16px;
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* Keyboard shortcuts table */
+.fc-shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.fc-shortcuts-table th,
+.fc-shortcuts-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #d6dbd5;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.fc-shortcuts-table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.fc-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #c6cbc4;
+  background: #f7f6f2;
+  box-shadow: 0 1px 0 #c6cbc4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fc-faq-list {
+  border-top: 1px solid #d6dbd5;
+}
+
+.fc-faq-list .support-question summary {
+  min-height: 54px;
+  padding: 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fc-faq-list .support-question p {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* Visually hidden helper for screen-reader live clock text */
+.fc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 991px) {
+  .fc-app-inner,
+  .fc-skins-section,
+  .fc-reading-shell {
+    width: calc(100% - 48px);
+  }
+
+  .fc-app-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fc-skins-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .fc-content-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  .fc-stage {
+    min-height: calc(100svh - 118px);
+    padding: 14px 12px 18px;
+    gap: 16px;
+  }
+
+  .fc-status-bar {
+    font-size: 11px;
+    gap: 6px 12px;
+    justify-content: center;
+  }
+
+  .fc-board {
+    --card-w: clamp(82px, 24.5vw, 130px);
+    --bezel-pad: 4px;
+    --group-gap: 6px;
+    --tile-radius: 7px;
+  }
+
+  .fc-board.is-compact {
+    --card-w: clamp(128px, 39vw, 180px);
+    --group-gap: 12px;
+  }
+
+  .fc-group-label {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .fc-colon {
+    gap: 10px;
+    padding-top: 15px;
+  }
+
+  .fc-colon span {
+    width: 5px;
+    height: 5px;
+  }
+
+  .fc-ampm {
+    top: 6px;
+    left: 6px;
+    font-size: 9px;
+    padding: 1px 4px;
+  }
+
+  .fc-dock {
+    padding: 6px 8px;
+    gap: 6px;
+    border-radius: 14px;
+  }
+
+  .fc-btn {
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .fc-kbd,
+  .fc-divider {
+    display: none;
+  }
+
+  .fc-bird-group .fc-btn {
+    min-height: 32px;
+    padding: 0 8px;
+  }
+
+  .fc-select {
+    min-height: 36px;
+    max-width: 158px;
+    font-size: 12px;
+    padding: 0 24px 0 9px;
+  }
+
+  .fc-app-inner,
+  .fc-skins-section,
+  .fc-reading-shell {
+    width: calc(100% - 32px);
+  }
+
+  .fc-app-text {
+    font-size: 15px;
+  }
+
+  .fc-skins-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .fc-geo-summary {
+    padding: 18px 18px;
+  }
+
+  .fc-geo-summary h1 {
+    font-size: 22px;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .fc-tile.is-flipping .fc-flap--top,
+  .fc-tile.is-flipping .fc-flap--bottom,
+  .fc-tile.is-flipping .fc-flap--top::after,
+  .fc-tile.is-flipping .fc-flap--bottom::after {
+    animation: none !important;
+    display: none !important;
+  }
+
+  .fc-focus-progress-fill,
+  .fc-status-bar,
+  .fc-dock-wrap,
+  .fc-skin-card {
+    transition: none !important;
+  }
+}

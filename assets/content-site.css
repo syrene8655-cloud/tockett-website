@@ -194,3 +194,10 @@ html[lang^="en"] .reading-body figure:has(.screenshot-crop) figcaption::after {c
   html[lang^="en"] .masthead .nav-pill-wrapper {gap:4px;padding:4px 6px}
   html[lang^="en"] .masthead .nav-item {flex:1 1 auto;padding-inline:clamp(6px,calc(8.571429vw - 21.428571px),12px)}
 }
+
+/* Flip Clock 5-item mobile nav fit */
+@media(max-width:767px) {
+  html[lang^="en"] .masthead .nav-pill-wrapper {gap:2px;padding:3px 4px}
+  html[lang^="en"] .masthead .nav-item {flex:1 1 auto;padding-inline:clamp(4px,calc(2.5vw - 4px),10px);font-size:12.5px}
+  html[lang^="zh"] .masthead .nav-item {font-size:13.5px;padding-inline:4px}
+}

@@ -1,0 +1,35 @@
+# Tockett (咔哒)
+
+> Aesthetic mechanical flip clock, cuckoo clock, and 17-face square clock widget app for iPhone & iPad (iOS 18 / iPadOS 18+), plus a free ad-free online fullscreen flip clock web tool.
+
+## Official Links
+- Website (English): https://tockett.work/
+- Website (Simplified Chinese): https://tockett.work/zh/
+- Free Online Fullscreen Flip Clock (EN): https://tockett.work/en/flip-clock/
+- Free Online Fullscreen Flip Clock (ZH): https://tockett.work/flip-clock/
+- App Store (Universal): https://apps.apple.com/app/id6822434767?pt=129144564&ct=llms&mt=8
+- Support Email: support@tockett.work
+
+## Verified Product Facts (as of 2026-12-09, v1.0.5)
+- **Platforms**: iPhone (iOS 18 or later) and iPad (iPadOS 18 or later).
+- **Pricing Model**: Free to download, preview, and edit all clocks inside the app. Airport Board, Cuckoo Clock, and Square Clock are separate one-time purchases with no subscription. Purchases restore across iPhone and iPad under the same Apple Account.
+- **Three Built-In Clocks**:
+  1. **Airport Board (机场牌)**: Multi-city split-flap world clock showing local time, time zones, day/night indicators, and optional delayed stock reference quotes (not for trading decisions). Supports Home Screen widgets, Lock Screen Live Activities (up to 8 hours per iOS system limit), and Dynamic Island.
+  2. **Cuckoo Clock (报时鸟)**: Single time zone mechanical seconds flip clock with minute character animations across 5 themes (Bird, Celestial, Oddities, Clockwork, Festive). Supports Home Screen widgets, Lock Screen Live Activities, and Dynamic Island.
+  3. **Square Clock (方形钟)**: 17 analog and mechanical clock faces displaying device local time. Supports the in-app clock board and up to 4 simultaneous 2x2 Home Screen widgets per device. **Explicit limitation**: Square Clock does **not** support Lock Screen Live Activities or Dynamic Island.
+- **Free Online Flip Clock Web Tool**: Fullscreen split-flap desk & study clock in the browser (`/en/flip-clock/` and `/flip-clock/`). Features 12/24h toggle, world time zones, focus countdown timer, optional muted-by-default sound, and cuckoo minute animation. No signup, no ads, and zero third-party ad/analytics trackers.
+
+## Key Pages
+- [Airport Board Clock (EN)](https://tockett.work/en/clocks/airport-board/): Multi-city split-flap world clock & widgets.
+- [Cuckoo Clock (EN)](https://tockett.work/en/clocks/cuckoo/): Mechanical seconds flip clock with minute animations.
+- [Square Clock (EN)](https://tockett.work/en/clocks/square-clock/): 17 analog/mechanical faces & 2x2 Home Screen widgets.
+- [Free Online Flip Clock (EN)](https://tockett.work/en/flip-clock/): Fullscreen browser flip clock with focus timer & world timezones.
+- [Setup Guides (EN)](https://tockett.work/en/guides/): Adding Home Screen widgets and Lock Screen Live Activities.
+- [Changelog (EN)](https://tockett.work/en/changelog/): Release history including Square Clock 1.0.4 and 1.0.5 refinements.
+- [Help & Support (EN)](https://tockett.work/en/support/): Troubleshooting and contact.
+- [Privacy Policy (EN)](https://tockett.work/en/privacy/): Data handling and privacy commitments.
+- [机场牌（中文）](https://tockett.work/clocks/airport-board/): 多城机械翻牌世界时钟与小组件。
+- [报时鸟（中文）](https://tockett.work/clocks/cuckoo/): 每秒翻牌与每分角色动画时钟。
+- [方形钟（中文）](https://tockett.work/clocks/square-clock/): 17 款表盘与 2×2 桌面小组件（不支持锁屏实况）。
+- [免费在线全屏翻页时钟（中文）](https://tockett.work/flip-clock/): 免登录无广告网页翻页时钟、世界时区与专注倒计时。
+- [使用指南（中文）](https://tockett.work/guides/): 桌面小组件与锁屏实况设置教程。

@@ -25,6 +25,7 @@
 - [Square Clock (EN)](https://tockett.work/en/clocks/square-clock/): 17 analog/mechanical faces & 2x2 Home Screen widgets.
 - [Free Online Flip Clock (EN)](https://tockett.work/en/flip-clock/): Fullscreen browser flip clock with focus timer & world timezones.
 - [Setup Guides (EN)](https://tockett.work/en/guides/): Adding Home Screen widgets and Lock Screen Live Activities.
+- [Best Flip Clock & StandBy Widgets (2026 Comparison)](https://tockett.work/en/guides/best-flip-clock-standby-widgets/): Objective comparison of MD Clock, Fliptik, Flip Clock, and Tockett for iPhone StandBy, Home Screen widgets, Live Activities, and pricing.
 - [Changelog (EN)](https://tockett.work/en/changelog/): Release history including Square Clock 1.0.4 and 1.0.5 refinements.
 - [Help & Support (EN)](https://tockett.work/en/support/): Troubleshooting and contact.
 - [Privacy Policy (EN)](https://tockett.work/en/privacy/): Data handling and privacy commitments.

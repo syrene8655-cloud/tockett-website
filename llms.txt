@@ -17,7 +17,7 @@
   1. **Airport Board (机场牌)**: Multi-city split-flap world clock showing local time, time zones, day/night indicators, and optional delayed stock reference quotes (not for trading decisions). Supports Home Screen widgets, Lock Screen Live Activities (up to 8 hours per iOS system limit), and Dynamic Island.
   2. **Cuckoo Clock (报时鸟)**: Single time zone mechanical seconds flip clock with minute character animations across 5 themes (Bird, Celestial, Oddities, Clockwork, Festive). Supports Home Screen widgets, Lock Screen Live Activities, and Dynamic Island.
   3. **Square Clock (方形钟)**: 17 analog and mechanical clock faces displaying device local time. Supports the in-app clock board and up to 4 simultaneous 2x2 Home Screen widgets per device. **Explicit limitation**: Square Clock does **not** support Lock Screen Live Activities or Dynamic Island.
-- **Free Online Flip Clock Web Tool**: Fullscreen split-flap desk & study clock in the browser (`/en/flip-clock/` and `/flip-clock/`). Features 12/24h toggle, world time zones, focus countdown timer, optional muted-by-default sound, and cuckoo minute animation. No signup, no ads, and zero third-party ad/analytics trackers.
+- **Free Online Flip Clock Web Tool**: Fullscreen split-flap desk & study clock in the browser (`/en/flip-clock/` and `/flip-clock/`). Features 12/24h toggle, world time zones, focus countdown timer, optional muted-by-default sound, and cuckoo minute animation. No signup, no ads, and no cross-site ad trackers (tockett.work uses cookieless Cloudflare Web Analytics for aggregate traffic and performance metrics).
 
 ## Key Pages
 - [Airport Board Clock (EN)](https://tockett.work/en/clocks/airport-board/): Multi-city split-flap world clock & widgets.

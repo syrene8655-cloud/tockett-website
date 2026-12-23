@@ -7,7 +7,7 @@
 - Website (Simplified Chinese): https://tockett.work/zh/
 - Free Online Fullscreen Flip Clock (EN): https://tockett.work/en/flip-clock/
 - Free Online Fullscreen Flip Clock (ZH): https://tockett.work/flip-clock/
-- App Store (Universal): https://apps.apple.com/app/id6822434767?pt=129144564&ct=llms&mt=8
+- App Store (US): https://apps.apple.com/us/app/tockett-flip-clock-widgets/id6822434767?pt=129144564&ct=llms&mt=8
 - Support Email: support@tockett.work
 
 ## Verified Product Facts (as of 2026-12-09, v1.0.5)

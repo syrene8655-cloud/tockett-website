@@ -577,7 +577,8 @@
         timeZone,
         timeZoneName: 'shortOffset',
       }).formatToParts(date);
-      const raw = parts.find(p => p.type === 'timeZoneName')?.value || 'GMT';
+      const tzPart = parts.find(p => p.type === 'timeZoneName');
+      const raw = (tzPart && tzPart.value) || 'GMT';
       if (raw === 'GMT' || raw === 'UTC') return 'UTC+00:00';
       const m = raw.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
       if (!m) return raw.replace('GMT', 'UTC');
@@ -614,12 +615,16 @@
     const tz = resolveEffectiveTz();
     const parts24 = new Intl.DateTimeFormat('en-GB', {
       timeZone: tz,
+      hour12: false,
       hourCycle: 'h23',
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
     }).formatToParts(date);
-    const get24 = type => parts24.find(p => p.type === type)?.value || '00';
+    const get24 = type => {
+      const part = parts24.find(p => p.type === type);
+      return (part && part.value) || '00';
+    };
     const h24 = Number(get24('hour')) % 24;
     const min = get24('minute').padStart(2, '0');
     const sec = get24('second').padStart(2, '0');
@@ -925,7 +930,8 @@
     if (idleTimer) clearTimeout(idleTimer);
     if (isFullscreenActive()) {
       idleTimer = window.setTimeout(() => {
-        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        const activeEl = document.activeElement;
+        const tag = ((activeEl && activeEl.tagName) || '').toLowerCase();
         if (isFullscreenActive() && tag !== 'input' && tag !== 'select') {
           root.classList.add('is-idle');
         }
@@ -1126,8 +1132,8 @@
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const target = e.target;
-    const tag = (target?.tagName || '').toLowerCase();
-    const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable;
+    const tag = ((target && target.tagName) || '').toLowerCase();
+    const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || Boolean(target && target.isContentEditable);
 
     if (e.key === 'Escape' && state.pseudoFullscreen) {
       e.preventDefault();

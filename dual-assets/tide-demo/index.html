@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tide Clock · Interactive Studio Showcase</title>
+<meta name="description" content="Embedded interactive Tide Clock harbor water level and sunset lighthouse studio preview component for Tockett.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;overflow:hidden;background:#12181b;color:#eceae2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
+.studio{
+  width:100%;height:100%;
+  display:grid;grid-template-columns:1.26fr 0.74fr;align-items:center;
+  padding:4.5% 5%;gap:4%;
+  background:radial-gradient(circle at 34% 46%, #203138 0%, #141d21 55%, #0d1316 100%);
+  transition:background .45s ease;
+}
+.studio.is-night{
+  background:radial-gradient(circle at 34% 46%, #182530 0%, #10171d 55%, #0a0e12 100%);
+}
+.hero-wrap{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.tide-stage{
+  position:relative;width:100%;max-height:84vh;aspect-ratio:880/414;cursor:pointer;
+  filter:drop-shadow(0 24px 36px rgba(0,0,0,.60)) drop-shadow(0 6px 12px rgba(0,0,0,.36));
+}
+.tide-layer{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;
+  pointer-events:none;transition:opacity .55s cubic-bezier(.22,1,.36,1);
+}
+.tide-layer--night{opacity:0}
+.studio.is-night .tide-layer--night{opacity:1}
+.studio.is-night .tide-layer--day{opacity:0}
+.beacon-halo{
+  position:absolute;left:86.25%;top:22.8%;width:9%;aspect-ratio:1/1;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle, rgba(255,214,122,.72) 0%, rgba(255,184,77,.26) 42%, rgba(255,184,77,0) 74%);
+  opacity:0;pointer-events:none;transition:opacity .45s ease;
+}
+.studio.is-night .beacon-halo{opacity:1;animation:beacon-breathe 2.8s ease-in-out infinite}
+@keyframes beacon-breathe{
+  0%,100%{transform:translate(-50%,-50%) scale(.92);opacity:.78}
+  50%{transform:translate(-50%,-50%) scale(1.18);opacity:1}
+}
+.panel{display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2.6vh,15px);min-width:0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  font-size:clamp(9px,2.2vh,11.5px);letter-spacing:.12em;color:#9eb2b7;text-transform:uppercase;
+}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:#efc068;display:inline-block}
+.face-name{font-size:clamp(15px,4.3vh,22px);font-weight:600;line-height:1.18;color:#f4f1e8;letter-spacing:-.01em}
+.face-material{font-size:clamp(10px,2.4vh,12.5px);line-height:1.45;color:#a2b2b6}
+.controls{display:flex;flex-wrap:wrap;gap:7px}
+.ctrl-btn{
+  padding:7px 11px;border-radius:9px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  color:#eceae2;font-size:clamp(10px,2.35vh,12px);font-weight:600;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease;
+}
+.ctrl-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+.ctrl-btn[aria-pressed="true"]{background:rgba(239,192,104,.20);border-color:#efc068;color:#fff9eb}
+.ctrl-btn:focus-visible{outline:2px solid #ff973d;outline-offset:2px}
+.safety-note{
+  display:inline-block;padding:4px 8px;border-radius:6px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  font-size:clamp(8.5px,1.95vh,10.5px);color:#8a9ca1;line-height:1.35;
+}
+@media (max-width:560px){
+  .studio{grid-template-columns:1.06fr 0.94fr;padding:3.5% 4%;gap:3%}
+  .eyebrow{font-size:8.5px;letter-spacing:.05em}
+  .face-name{font-size:14px}
+  .face-material{display:none}
+  .controls{gap:5px}
+  .ctrl-btn{padding:4px 7px;font-size:10px;border-radius:7px}
+  .safety-note{font-size:8.5px;padding:3px 6px}
+}
+</style>
+</head>
+<body>
+<div class="studio is-night" id="studioRoot">
+  <div class="hero-wrap">
+    <div class="tide-stage" id="stage" role="button" tabindex="0" aria-label="Toggle daylight and sunset lighthouse">
+      <img class="tide-layer tide-layer--day" id="imgDay" src="./tide-day.webp?v=20261229-4" alt="" decoding="async">
+      <img class="tide-layer tide-layer--night" id="imgNight" src="./tide-night.webp?v=20261229-4" alt="" decoding="async">
+      <div class="beacon-halo" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="meta">
+      <span class="eyebrow"><i></i><span id="codeLabel">3 SHELLS · IVORY · WALNUT · INDIGO</span></span>
+      <h1 class="face-name" id="nameLabel">Sunset Lighthouse</h1>
+      <p class="face-material" id="matLabel">Water level follows harbor tide forecasts; lighthouse lights up after local sunset.</p>
+    </div>
+    <div class="controls" role="group" aria-label="Tide lighting state">
+      <button type="button" class="ctrl-btn" id="btnDay" aria-pressed="false">☀ Daylight</button>
+      <button type="button" class="ctrl-btn" id="btnNight" aria-pressed="true">✦ Sunset Beacon</button>
+    </div>
+    <div class="safety-note" id="safetyNote">For display only · Do not use for navigation</div>
+  </div>
+</div>
+<script>
+(() => {
+  const lang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+  const studioRoot = document.getElementById('studioRoot');
+  const stage = document.getElementById('stage');
+  const imgDay = document.getElementById('imgDay');
+  const imgNight = document.getElementById('imgNight');
+  const codeLabel = document.getElementById('codeLabel');
+  const nameLabel = document.getElementById('nameLabel');
+  const matLabel = document.getElementById('matLabel');
+  const btnDay = document.getElementById('btnDay');
+  const btnNight = document.getElementById('btnNight');
+  const safetyNote = document.getElementById('safetyNote');
+
+  imgDay.alt = lang === 'zh' ? '潮汐钟 · 哈利法克斯白昼潮位' : 'Tide Clock · Halifax daylight tide';
+  imgNight.alt = lang === 'zh' ? '潮汐钟 · 哈利法克斯日落灯塔亮灯' : 'Tide Clock · Halifax sunset lighthouse glow';
+  codeLabel.textContent = lang === 'zh' ? '3 款外壳 · 象牙白 · 胡桃木 · 靛蓝皮' : '3 SHELLS · IVORY · WALNUT · INDIGO';
+  btnDay.textContent = lang === 'zh' ? '☀ 白昼潮位' : '☀ Daylight';
+  btnNight.textContent = lang === 'zh' ? '✦ 日落亮灯' : '✦ Sunset Beacon';
+  safetyNote.textContent = lang === 'zh' ? '仅供观赏 · 请勿用于航行' : 'For display only · Do not use for navigation';
+
+  let night = true;
+  function setNight(v) {
+    night = v;
+    studioRoot.classList.toggle('is-night', night);
+    btnDay.setAttribute('aria-pressed', String(!night));
+    btnNight.setAttribute('aria-pressed', String(night));
+    if (night) {
+      nameLabel.textContent = lang === 'zh' ? '日落之后 · 灯塔亮起' : 'After Sunset · Beacon Lit';
+      matLabel.textContent = lang === 'zh'
+        ? '水箱水位随港口潮汐预报涨落，当地日落后海岸灯塔自动亮起暖光。'
+        : 'Tank water follows port tide forecasts, and the coastal lighthouse glows automatically after sunset.';
+    } else {
+      nameLabel.textContent = lang === 'zh' ? '白昼港湾 · 涨落时刻' : 'Daylight Harbor · High & Low';
+      matLabel.textContent = lang === 'zh'
+        ? '左侧表盘同步显示港口当地时间与高低潮参考，右侧观察窗呈现帆船与海面。'
+        : 'Left dial tracks port local time and tide state alongside a glass harbor window and brass tide plaque.';
+    }
+  }
+
+  btnDay.addEventListener('click', () => setNight(false));
+  btnNight.addEventListener('click', () => setNight(true));
+  stage.addEventListener('click', () => setNight(!night));
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setNight(!night); }
+  });
+
+  setNight(true);
+  window.parent?.postMessage({ type: 'airport-demo-ready' }, '*');
+})();
+</script>
+</body>
+</html>

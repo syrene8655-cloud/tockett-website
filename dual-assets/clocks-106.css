@@ -1,0 +1,178 @@
+/* Tockett 1.0.6 — Clocks No. 04 (Audio Deck), No. 05 (Roller Clock), No. 06 (Tide Clock)
+   Bespoke kinetic hardware chapter titles & showcase card framing */
+
+.deck-chapter,.roller-chapter,.tide-chapter{margin-top:64px}
+.elaya-preview #clocks .deck-chapter-header,
+.elaya-preview #clocks .roller-chapter-header,
+.elaya-preview #clocks .tide-chapter-header{margin-bottom:32px}
+.elaya-preview .tide-chapter+.editor-section{margin-top:64px}
+
+.deck-chapter .capture-label,
+.roller-chapter .capture-label,
+.tide-chapter .capture-label{
+  direction:ltr!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+}
+.deck-chapter .deck-app-card .caption-title,.deck-chapter .deck-app-card .caption-desc,
+.roller-chapter .roller-app-card .caption-title,.roller-chapter .roller-app-card .caption-desc,
+.tide-chapter .tide-app-card .caption-title,.tide-chapter .tide-app-card .caption-desc{display:block}
+.deck-chapter .stage,.roller-chapter .stage,.tide-chapter .stage{background:#161817}
+.media-visual picture{display:contents}
+
+/* ==========================================================================
+   CLOCK NO. 04 — AUDIO DECK / 收录机 (Tactile Cassette Keycaps + Orange EJECT)
+   ========================================================================== */
+.deck-name{display:inline-block!important;margin:0!important;line-height:1!important;cursor:pointer;user-select:none}
+.deck-name-row{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.deck-key{
+  --dk-w:48px;--dk-h:52px;--dk-fs:26px;
+  position:relative;width:var(--dk-w);height:var(--dk-h);flex:none;
+  border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#f5f4ef 0%,#dcdad2 78%,#c9c7be 100%);
+  border:1px solid #9c9a91;
+  box-shadow:inset 0 1px 0 #fff,0 4px 0 #8d8b82,0 7px 14px rgba(15,22,18,.20);
+  color:#1c201d;font-family:"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
+  font-size:var(--dk-fs);font-weight:700;
+  transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease,background .18s ease;
+}
+.deck-key--window{
+  background:linear-gradient(180deg,#252927 0%,#151816 100%);
+  border-color:#3a403c;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.65),0 4px 0 #0e100f,0 7px 14px rgba(15,22,18,.24);
+  color:#7ef0c2;text-shadow:0 0 8px rgba(126,240,194,.35);
+}
+.deck-key--eject{
+  width:calc(var(--dk-w) * .96);
+  background:linear-gradient(180deg,#ef7130 0%,#d25216 82%,#b5430f 100%);
+  border-color:#8f3209;
+  box-shadow:inset 0 1px 0 rgba(255,216,190,.65),0 4px 0 #7f2c07,0 7px 14px rgba(15,22,18,.24);
+  color:#fff7f0;font-size:calc(var(--dk-fs) * .68);
+  flex-direction:column;gap:2px;
+}
+.deck-key--eject i{
+  display:block;width:12px;height:2px;border-radius:1px;background:#fff7f0;
+}
+.deck-name-en .deck-key{--dk-w:38px;--dk-h:43px;--dk-fs:20px}
+.deck-name-en .deck-gap{width:6px}
+.deck-key.is-pressing{
+  transform:translateY(3.5px);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.22),0 1px 0 #6f6d66,0 3px 6px rgba(15,22,18,.16);
+}
+.deck-key--eject.is-pressing{
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.28),0 1px 0 #7f2c07,0 3px 6px rgba(15,22,18,.18);
+}
+.deck-clock-sub{
+  display:flex;align-items:center;gap:7px;
+  color:var(--forest);font-size:12px;font-weight:500;letter-spacing:3.6px;margin:10px 0 0 2px;
+}
+.deck-rec-dot{
+  width:7px;height:7px;border-radius:50%;background:#e4422c;
+  box-shadow:0 0 6px rgba(228,66,44,.65);display:inline-block;
+}
+.deck-name.is-playing .deck-rec-dot{animation:deck-rec-blink .9s ease-in-out 2}
+@keyframes deck-rec-blink{0%,100%{opacity:1}50%{opacity:.22}}
+
+/* ==========================================================================
+   CLOCK NO. 05 — ROLLER CLOCK / 滚轮钟 (Cylindrical Gunmetal & Vermilion Drums)
+   ========================================================================== */
+.roller-name{display:inline-block!important;margin:0!important;line-height:1!important;cursor:pointer;user-select:none}
+.roller-frame{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:6px 9px;border-radius:10px;
+  background:linear-gradient(180deg,#8b8e88 0%,#5f635e 52%,#787b75 100%);
+  border:1px solid #444844;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.35),0 7px 16px rgba(15,22,18,.22);
+}
+.roller-drum{
+  --rd-w:42px;--rd-h:52px;--rd-fs:27px;
+  position:relative;width:var(--rd-w);height:var(--rd-h);flex:none;
+  border-radius:5px;overflow:hidden;
+  background:linear-gradient(180deg,#0c0d0c 0%,#2d312e 24%,#383c39 50%,#262a27 76%,#090a09 100%);
+  border:1px solid #090a09;
+  box-shadow:inset 0 6px 8px rgba(0,0,0,.62),inset 0 -6px 8px rgba(0,0,0,.68);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.roller-drum--red{
+  background:linear-gradient(180deg,#4c100b 0%,#b93124 24%,#d63f30 50%,#aa2a1e 76%,#3e0c08 100%);
+  border-color:#2c0906;
+}
+.roller-drum-char{
+  display:block;color:#f0ece0;
+  font-family:"DIN Condensed","SF Pro Display","PingFang SC",sans-serif;
+  font-size:var(--rd-fs);font-weight:700;line-height:1;
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
+}
+.roller-drum--red .roller-drum-char{color:#1b0907;text-shadow:0 1px 0 rgba(255,180,168,.28)}
+.roller-axle{
+  width:4px;height:12px;flex:none;border-radius:1px;
+  background:linear-gradient(180deg,#cfd2cc,#6b6e69,#b5b8b2);
+  box-shadow:0 1px 2px rgba(0,0,0,.45);
+}
+.roller-name-en .roller-drum{--rd-w:34px;--rd-h:44px;--rd-fs:22px}
+.roller-drum.is-rolling .roller-drum-char{animation:drum-roll-snap .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes drum-roll-snap{
+  0%{transform:translateY(-95%) rotateX(55deg);opacity:.2}
+  65%{transform:translateY(8%) rotateX(-8deg);opacity:1}
+  100%{transform:translateY(0) rotateX(0);opacity:1}
+}
+.roller-clock-sub{display:block;color:var(--forest);font-size:12px;font-weight:500;letter-spacing:4px;margin:8px 0 0 2px}
+
+/* ==========================================================================
+   CLOCK NO. 06 — TIDE CLOCK / 潮汐钟 (Brass Maritime Portholes & Sunset Beacon)
+   ========================================================================== */
+.tide-name{display:inline-block!important;margin:0!important;line-height:1!important;cursor:pointer;user-select:none}
+.tide-tiles{display:inline-flex;align-items:center;gap:8px}
+.tide-tile{
+  --td-size:52px;--td-fs:26px;
+  position:relative;width:var(--td-size);height:var(--td-size);flex:none;
+  border-radius:14px;overflow:hidden;
+  background:linear-gradient(160deg,#1a333b 0%,#102229 100%);
+  border:2px solid #b5965b;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.55),0 0 0 1px rgba(42,33,16,.32),0 6px 14px rgba(13,24,28,.22);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.tide-water{
+  position:absolute;left:-8%;right:-8%;bottom:0;height:42%;
+  background:linear-gradient(180deg,rgba(72,158,156,.58) 0%,rgba(29,88,92,.78) 100%);
+  border-top:1.5px solid rgba(164,232,226,.65);
+  border-radius:38% 42% 0 0 / 6px 6px 0 0;
+  transition:height .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);
+}
+.tide-name.is-rising .tide-water{height:64%;transform:translateX(3%)}
+.tide-char{
+  position:relative;z-index:2;color:#f5f0e1;
+  font-family:"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
+  font-size:var(--td-fs);font-weight:700;line-height:1;
+  text-shadow:0 1px 3px rgba(6,16,20,.68);
+}
+.tide-beacon{
+  position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;z-index:3;
+  background:#ffd275;box-shadow:0 0 0 rgba(255,210,117,0);
+  opacity:.42;transition:opacity .45s ease,box-shadow .45s ease;
+}
+.tide-name.is-rising .tide-beacon{
+  opacity:1;
+  box-shadow:0 0 8px 3px rgba(255,210,117,.78);
+}
+.tide-name-en .tide-tiles{gap:6px}
+.tide-name-en .tide-tile{--td-size:43px;--td-fs:21px;border-radius:11px}
+.tide-clock-sub{display:block;color:var(--forest);font-size:12px;font-weight:500;letter-spacing:4px;margin:8px 0 0 2px}
+
+.tide-disclaimer-note{
+  margin:8px 0 0;font-size:13px;line-height:1.55;color:#5d6961;max-width:65ch;
+}
+
+@media(max-width:767px){
+  .deck-chapter,.roller-chapter,.tide-chapter{margin-top:40px}
+  .elaya-preview .tide-chapter+.editor-section{margin-top:40px}
+  .deck-key{--dk-w:43px;--dk-h:47px;--dk-fs:23px}
+  .deck-name-en .deck-key{--dk-w:33px;--dk-h:38px;--dk-fs:17px}
+  .roller-drum{--rd-w:38px;--rd-h:46px;--rd-fs:24px}
+  .roller-name-en .roller-drum{--rd-w:30px;--rd-h:39px;--rd-fs:19px}
+  .tide-tile{--td-size:46px;--td-fs:23px}
+  .tide-name-en .tide-tile{--td-size:38px;--td-fs:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  .deck-key.is-pressing,.deck-name.is-playing .deck-rec-dot,
+  .roller-drum.is-rolling .roller-drum-char{animation:none!important;transform:none!important}
+  .tide-water{transition:none!important}
+}

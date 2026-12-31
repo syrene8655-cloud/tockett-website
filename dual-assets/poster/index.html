@@ -1,19 +1,44 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="icon" href="data:,"><title>Tockett · Native layout code poster</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="icon" href="data:,"><title>Tockett · Six-clock studio layout poster</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Embedded three-clock layout poster component for Tockett.">
+<meta name="description" content="Embedded six-clock layout poster component for Tockett.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#292c2a}#poster{position:relative;width:2400px;height:1400px;overflow:hidden;background:#292c2a}.airport{position:absolute;left:166px;top:514.69px;width:786px;height:379.31px}.cuckoo{position:absolute;left:1030px;top:599.14px;width:754px;height:294.86px}.square{position:absolute;left:1862px;top:522px;width:372px;height:372px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.42))}.square img{display:block;width:100%;height:100%;object-fit:contain}.wordmark{position:absolute;left:1974px;top:1130px;width:260px;height:76px;overflow:hidden}.wordmark img{position:absolute;left:-6.52px;top:-18.9px;width:276.36px;height:auto}svg{display:block;width:100%;height:100%}text{font-kerning:none}
+*{box-sizing:border-box}body{margin:0;background:#292c2a}#poster{position:relative;width:2400px;height:1400px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#313532 0%,#292c2a 62%,#222523 100%)}
+.airport{position:absolute;left:166px;top:174px;width:736px;height:355px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.38))}
+.cuckoo{position:absolute;left:982px;top:249px;width:716px;height:280px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.36))}
+.square{position:absolute;left:1834px;top:181px;width:348px;height:348px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.42))}
+.deck{position:absolute;left:166px;top:712px;width:636px;height:299px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.40))}
+.roller{position:absolute;left:882px;top:712px;width:636px;height:300px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.42))}
+.tide{position:absolute;left:1598px;top:712px;width:636px;height:299px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.42))}
+.square img,.deck img,.roller img,.tide img{display:block;width:100%;height:100%;object-fit:contain}
+.cap{position:absolute;font-family:ui-monospace,"SF Mono",Menlo,"PingFang SC",sans-serif;font-size:21px;font-weight:500;letter-spacing:.12em;color:#8e958f;text-transform:uppercase;white-space:nowrap}
+.cap b{color:#c9cec7;font-weight:600;margin-right:10px}
+.cap-01{left:168px;top:554px}.cap-02{left:986px;top:554px}.cap-03{left:1838px;top:554px}
+.cap-04{left:168px;top:1036px}.cap-05{left:884px;top:1036px}.cap-06{left:1600px;top:1036px}
+.rule{position:absolute;left:166px;right:166px;top:1148px;height:1px;background:rgba(241,237,219,.10)}
+.spec-line{position:absolute;left:166px;top:1202px;font-family:ui-monospace,"SF Mono",Menlo,"PingFang SC",sans-serif;font-size:22px;letter-spacing:.14em;color:#838b85;text-transform:uppercase}
+.wordmark{position:absolute;left:1974px;top:1180px;width:260px;height:76px;overflow:hidden}.wordmark img{position:absolute;left:-6.52px;top:-18.9px;width:276.36px;height:auto}
+svg{display:block;width:100%;height:100%}text{font-kerning:none}
 </style>
-<main id="poster" aria-label="Tockett三款表盘留白海报，包含机场牌、报时鸟与白色机械方形钟">
-<svg class="airport" viewBox="0 0 976 471" role="img" aria-label="机场牌App横屏，23列原生布局"><g id="airport-body"></g></svg>
-<svg class="cuckoo" viewBox="0 80 1432 560" role="img" aria-label="报时鸟，原生透明钟壳，代码数字和角色定位"><defs><clipPath id="bird-clip"><rect x="892" y="188" width="370" height="298"/></clipPath><clipPath id="h1"><rect x="188" y="194" width="332" height="272"/></clipPath><clipPath id="h2"><rect x="548" y="194" width="336" height="272"/></clipPath></defs><image href="shell-alpha.png" x="0" y="0" width="1432" height="672"/><g id="clock-digits"></g><image href="bird.jpg" x="892" y="176" width="380" height="320" clip-path="url(#bird-clip)"/><text x="1124" y="179" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Arial" font-size="28" fill="#282b24">TPE · UTC+8</text></svg>
-<div class="square" role="img" aria-label="方形钟代表款，银铝网格白色机械钟"><img src="square-no01.webp" alt="方形钟 · 银铝网格"></div>
+<main id="poster" aria-label="咔哒六大时钟系列陈列海报：机场牌、报时鸟、方形钟、收录机、滚轮钟与潮汐钟">
+<svg class="airport" viewBox="0 0 976 471" role="img" aria-label="机场牌 App 横屏，23 列原生布局"><g id="airport-body"></g></svg>
+<svg class="cuckoo" viewBox="0 80 1432 560" role="img" aria-label="报时鸟，原生透明钟壳与角色窗口"><defs><clipPath id="bird-clip"><rect x="892" y="188" width="370" height="298"/></clipPath><clipPath id="h1"><rect x="188" y="194" width="332" height="272"/></clipPath><clipPath id="h2"><rect x="548" y="194" width="336" height="272"/></clipPath></defs><image href="shell-alpha.png" x="0" y="0" width="1432" height="672"/><g id="clock-digits"></g><image href="bird.jpg" x="892" y="176" width="380" height="320" clip-path="url(#bird-clip)"/><text x="1124" y="179" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Arial" font-size="28" fill="#282b24">TPE · UTC+8</text></svg>
+<div class="square" role="img" aria-label="方形钟代表款，银铝网格表盘"><img src="square-no01.webp" alt="方形钟 · 银铝网格"></div>
+<div class="deck" role="img" aria-label="收录机代表款，薄荷透绿磁带卡座"><img src="deck-mint.webp" alt="收录机 · 卡带机"></div>
+<div class="roller" role="img" aria-label="滚轮钟代表款，四城算盘滚轮世界时钟"><img src="roller-abacus.webp" alt="滚轮钟 · 四城算盘钟"></div>
+<div class="tide" role="img" aria-label="潮汐钟代表款，海岸港口潮位与灯塔视窗"><img src="tide-harbor.webp?v=20261229-4" alt="潮汐钟 · 港口潮汐与灯塔"></div>
+<div class="cap cap-01"><b>01</b><span data-en="AIRPORT BOARD" data-zh="机场牌 · 多城翻牌">机场牌 · 多城翻牌</span></div>
+<div class="cap cap-02"><b>02</b><span data-en="CUCKOO · 5 THEMES" data-zh="报时鸟 · 5 款主题">报时鸟 · 5 款主题</span></div>
+<div class="cap cap-03"><b>03</b><span data-en="SQUARE CLOCK · 17 FACES" data-zh="方形钟 · 17 款表盘">方形钟 · 17 款表盘</span></div>
+<div class="cap cap-04"><b>04</b><span data-en="AUDIO DECK · 9 TAPES + FM" data-zh="收录机 · 9 款磁带与电台">收录机 · 9 款磁带与电台</span></div>
+<div class="cap cap-05"><b>05</b><span data-en="ROLLER CLOCK · ABACUS & ENAMEL" data-zh="滚轮钟 · 算盘与搪瓷星期">滚轮钟 · 算盘与搪瓷星期</span></div>
+<div class="cap cap-06"><b>06</b><span data-en="TIDE CLOCK · HARBOR & BEACON" data-zh="潮汐钟 · 港口水位与灯塔">潮汐钟 · 港口水位与灯塔</span></div>
+<div class="rule" aria-hidden="true"></div>
+<div class="spec-line" id="specLine">六大时钟系列 · 共 30 款表盘 · IPHONE &amp; IPAD</div>
 <div class="wordmark"><img src="wordmark.png" alt="Tockett"></div></main>
 <script src="/dual-assets/typefaces/render.js"></script><script>
-(async()=>{if(new URLSearchParams(location.search).get('lang')==='en'){document.documentElement.lang='en';document.querySelector('main').setAttribute('aria-label','Tockett three-clock poster featuring Airport Board, Cuckoo Clock, and Bauhaus Aluminum Square Clock');document.querySelector('.airport').setAttribute('aria-label','Airport Board landscape preview');document.querySelector('.cuckoo').setAttribute('aria-label','Cuckoo Clock landscape preview');document.querySelector('.square').setAttribute('aria-label','Square Clock Bauhaus Aluminum preview');document.querySelector('.square img').setAttribute('alt','Square Clock — Bauhaus Aluminum')}const typography=await window.TockettTypefaceReady;
+(async()=>{if(new URLSearchParams(location.search).get('lang')==='en'){document.documentElement.lang='en';document.querySelector('main').setAttribute('aria-label','Tockett six-clock poster featuring Airport Board, Cuckoo, Square Clock, Audio Deck, Roller Clock, and Tide Clock');document.querySelector('.airport').setAttribute('aria-label','Airport Board landscape preview');document.querySelector('.cuckoo').setAttribute('aria-label','Cuckoo landscape preview');document.querySelector('.square').setAttribute('aria-label','Square Clock Bauhaus Aluminum preview');document.querySelector('.square img').setAttribute('alt','Square Clock — Bauhaus Aluminum');document.querySelector('.deck').setAttribute('aria-label','Audio Deck cassette clock preview');document.querySelector('.deck img').setAttribute('alt','Audio Deck — Mint Cassette');document.querySelector('.roller').setAttribute('aria-label','Roller Clock four-city Abacus preview');document.querySelector('.roller img').setAttribute('alt','Roller Clock — 4-City Abacus');document.querySelector('.tide').setAttribute('aria-label','Tide Clock harbor water level and lighthouse preview');document.querySelector('.tide img').setAttribute('alt','Tide Clock — Harbor & Lighthouse');document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en});document.getElementById('specLine').textContent='6 CLOCK COLLECTIONS · 30 FACES · IPHONE & IPAD'}const typography=await window.TockettTypefaceReady;
 const ns='http://www.w3.org/2000/svg',g=document.querySelector('#airport-body');const e=(tag,a,parent=g)=>{let n=document.createElementNS(ns,tag);Object.entries(a).forEach(([k,v])=>n.setAttribute(k,v));parent.append(n);return n},rect=(x,y,width,height,fill,p=g,rx=0)=>e('rect',{x,y,width,height,fill,rx},p);
 const cv=typography.canvas(document.createElement('canvas').getContext('2d'));cv.font='100px DIN';let cap=cv.measureText('H').actualBoundingBoxAscent/100,maxAdvance=Math.max(...[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'].map(c=>cv.measureText(c).width))/100;
-// AirportClockLayout(width:960,height:455,8 rows,2 groups,tablet:false).
 const W=960,pitch=W/390*15,large=W/390*24,gap=1.6,insetX=1.1,insetY=2.8,rowH=48,flapH=rowH-insetY*2,x=c=>c<18?c*pitch:18*pitch+(c-18)*large;
 rect(0,0,976,471,'#151716',g,3);let inner=e('g',{transform:'translate(8 8)'});
 const header=(stock,y)=>{rect(0,y,W,18,'#1b1b1b',inner);rect(0,y+17,W,1,'#000',inner);(stock?[[0,'TICKER'],[6,'MARKET'],[12,'CHANGE %'],[18,'PRICE·USD']]:[[0,'CITY'],[12,'UTC'],[18,'D/N'],[19,'TIME']]).forEach(([i,t])=>{e('text',{x:x(i)+2,y:y+13,'font-family':'DIN','font-size':12,'letter-spacing':.9,fill:'#d98740'},inner).textContent=t})};

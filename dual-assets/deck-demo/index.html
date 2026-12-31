@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Audio Deck · Interactive Studio Showcase</title>
+<meta name="description" content="Embedded interactive Audio Deck cassette and FM radio clock studio preview component for Tockett.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;overflow:hidden;background:#161817;color:#eceae2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
+.studio{
+  width:100%;height:100%;
+  display:grid;grid-template-columns:1.28fr 0.72fr;align-items:center;
+  padding:4.5% 5%;gap:4%;
+  background:radial-gradient(circle at 34% 48%, #2e322e 0%, #1a1d1b 54%, #121413 100%);
+}
+.hero-wrap{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.deck-stage{
+  position:relative;width:100%;max-height:84vh;aspect-ratio:860/404;
+  filter:drop-shadow(0 24px 36px rgba(0,0,0,.58)) drop-shadow(0 6px 12px rgba(0,0,0,.35));
+  transition:transform .28s cubic-bezier(.16,1,.3,1), opacity .2s ease;
+}
+.deck-stage.ejecting{animation:deck-eject .34s cubic-bezier(.22,1,.36,1)}
+@keyframes deck-eject{
+  0%{transform:scale(1) translateY(0)}
+  38%{transform:scale(.965) translateY(-5px)}
+  72%{transform:scale(1.015) translateY(1px)}
+  100%{transform:scale(1) translateY(0)}
+}
+.deck-img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.lcd-mask{
+  position:absolute;left:13.6%;top:73.3%;width:23.6%;height:16.2%;
+  background:#0a0b09;border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:ui-monospace,"SF Mono","Menlo",monospace;
+  font-weight:700;letter-spacing:.06em;color:#f3dca2;
+  font-size:clamp(12px,5.1vh,26px);
+  text-shadow:0 0 8px rgba(243,220,162,.32);
+  pointer-events:none;
+}
+.lcd-colon{display:inline-block;margin:0 1px;transition:opacity .15s ease}
+.lcd-colon.dim{opacity:.24}
+.rec-led{
+  position:absolute;left:7.55%;top:78.4%;width:1.4%;aspect-ratio:1/1;border-radius:50%;
+  background:#ff3b28;box-shadow:0 0 8px rgba(255,59,40,.85);
+  animation:rec-pulse 2.2s ease-in-out infinite;pointer-events:none;
+}
+@keyframes rec-pulse{0%,100%{opacity:1}50%{opacity:.42}}
+.hotspot-eject{
+  position:absolute;left:80.1%;top:39.2%;width:13.1%;height:28.6%;
+  border-radius:9%;cursor:pointer;background:transparent;border:0;
+}
+.hotspot-eject:hover{box-shadow:0 0 0 2px rgba(255,151,61,.75)}
+.hotspot-knob{
+  position:absolute;left:82.2%;top:55.5%;width:9.5%;height:20.5%;
+  border-radius:50%;cursor:pointer;background:transparent;border:0;
+}
+.hotspot-knob:hover{box-shadow:0 0 0 2px rgba(255,151,61,.75)}
+.panel{display:flex;flex-direction:column;justify-content:center;gap:clamp(9px,2.8vh,16px);min-width:0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  font-size:clamp(9px,2.3vh,11.5px);letter-spacing:.13em;color:#a9aea8;text-transform:uppercase;
+}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:#e46425;display:inline-block}
+.face-name{font-size:clamp(15px,4.4vh,23px);font-weight:600;line-height:1.18;color:#f4f1e8;letter-spacing:-.01em}
+.face-material{font-size:clamp(10px,2.45vh,12.5px);line-height:1.45;color:#9da39d}
+.controls{display:flex;flex-wrap:wrap;gap:7px}
+.ctrl-btn{
+  padding:7px 11px;border-radius:9px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);
+  color:#eceae2;font-size:clamp(10px,2.4vh,12px);font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:transform .16s ease,background .16s ease,border-color .16s ease;
+}
+.ctrl-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+.ctrl-btn[aria-pressed="true"]{background:rgba(228,100,37,.22);border-color:#e46425;color:#fff6ee}
+.ctrl-btn--eject{background:#d95a1e;border-color:#f0783d;color:#fff}
+.ctrl-btn--eject:hover{background:#e76629;transform:translateY(-1px)}
+.ctrl-btn:focus-visible,.hotspot-eject:focus-visible,.hotspot-knob:focus-visible{outline:2px solid #ff973d;outline-offset:2px}
+.hint{font-size:clamp(9px,2.05vh,11px);color:#7e857f;letter-spacing:.02em}
+@media (max-width:560px){
+  .studio{grid-template-columns:1.06fr 0.94fr;padding:3.5% 4%;gap:3%}
+  .eyebrow{font-size:8.5px;letter-spacing:.05em}
+  .face-name{font-size:14px}
+  .face-material,.hint{display:none}
+  .controls{gap:5px}
+  .ctrl-btn{padding:4px 7px;font-size:10px;border-radius:7px}
+}
+</style>
+</head>
+<body>
+<div class="studio">
+  <div class="hero-wrap">
+    <div class="deck-stage" id="stage" aria-live="polite">
+      <img class="deck-img" id="deckImg" src="./cassette-mint.webp" alt="" decoding="async">
+      <div class="rec-led" id="recLed" aria-hidden="true"></div>
+      <div class="lcd-mask" id="lcdMask" aria-hidden="true"><span id="hhText">10</span><span class="lcd-colon" id="colonEl">:</span><span id="mmText">08</span></div>
+      <button type="button" class="hotspot-eject" id="hotEject" title="EJECT · Swap cassette"></button>
+      <button type="button" class="hotspot-knob" id="hotKnob" hidden title="Tune FM dial"></button>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="meta">
+      <span class="eyebrow"><i></i><span id="codeLabel">2 STYLES · 9 TAPES</span></span>
+      <h1 class="face-name" id="nameLabel">Cassette Deck</h1>
+      <p class="face-material" id="matLabel">Tap orange EJECT directly on the widget to swap 9 numbered tapes.</p>
+    </div>
+    <div class="controls" role="group" aria-label="Switch Audio Deck style">
+      <button type="button" class="ctrl-btn ctrl-btn--eject" id="ejectBtn">▲ EJECT</button>
+      <button type="button" class="ctrl-btn" id="modeCassette" aria-pressed="true">Cassette</button>
+      <button type="button" class="ctrl-btn" id="modeFm" aria-pressed="false">FM Radio</button>
+    </div>
+    <div class="hint" id="hintLabel">Interactive Home Screen widget · Live Activities + HOLD tape</div>
+  </div>
+</div>
+<script>
+(() => {
+  const lang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+  const TAPES = [
+    {
+      src: './cassette-mint.webp',
+      codeEn: 'TAPE 07 / 09 · MD-74',
+      codeZh: '磁带 07 / 09 · 薄荷透绿',
+      nameEn: 'Cassette Deck · Mint',
+      nameZh: '卡带机 · 薄荷透绿',
+      matEn: 'Tap EJECT right on the Home Screen widget to cycle 9 numbered tapes.',
+      matZh: '直接在桌面小组件上点按橙色 EJECT 键，即可弹出切换 9 款编号磁带。'
+    },
+    {
+      src: './cassette-amber.webp',
+      codeEn: 'TAPE 03 / 09 · C-60',
+      codeZh: '磁带 03 / 09 · 琥珀透橙',
+      nameEn: 'Cassette Deck · Amber',
+      nameZh: '卡带机 · 琥珀透橙',
+      matEn: 'Spinning tape reels, live LCD clock, and Lock Screen HOLD safety tape.',
+      matZh: '磁带卷轴随走时转动，锁屏实况自动贴上防误触 HOLD 胶带。'
+    }
+  ];
+  const STATIONS = ['93.2 MHz · Warm FM', '98.8 MHz · Late Night', '104.6 MHz · Studio'];
+
+  const stage = document.getElementById('stage');
+  const deckImg = document.getElementById('deckImg');
+  const lcdMask = document.getElementById('lcdMask');
+  const recLed = document.getElementById('recLed');
+  const hhText = document.getElementById('hhText');
+  const mmText = document.getElementById('mmText');
+  const colonEl = document.getElementById('colonEl');
+  const hotEject = document.getElementById('hotEject');
+  const hotKnob = document.getElementById('hotKnob');
+  const codeLabel = document.getElementById('codeLabel');
+  const nameLabel = document.getElementById('nameLabel');
+  const matLabel = document.getElementById('matLabel');
+  const ejectBtn = document.getElementById('ejectBtn');
+  const modeCassette = document.getElementById('modeCassette');
+  const modeFm = document.getElementById('modeFm');
+  const hintLabel = document.getElementById('hintLabel');
+
+  modeCassette.textContent = lang === 'zh' ? '卡带机' : 'Cassette';
+  modeFm.textContent = lang === 'zh' ? 'FM 电台' : 'FM Radio';
+  hotEject.title = lang === 'zh' ? '点按 EJECT 弹出换带' : 'Tap EJECT to swap cassette';
+  hotKnob.title = lang === 'zh' ? '轻点旋钮换台' : 'Tap tuning knob';
+  hintLabel.textContent = lang === 'zh'
+    ? '支持桌面直点换带 / 调频 · 锁屏实况与灵动岛'
+    : 'Tap EJECT on widget · Lock Screen Live Activities & Dynamic Island';
+
+  let mode = 'cassette';
+  let tapeIdx = 0;
+  let stationIdx = 0;
+
+  function renderState(animate) {
+    if (animate) {
+      stage.classList.remove('ejecting');
+      void stage.offsetWidth;
+      stage.classList.add('ejecting');
+    }
+    modeCassette.setAttribute('aria-pressed', String(mode === 'cassette'));
+    modeFm.setAttribute('aria-pressed', String(mode === 'fm'));
+
+    if (mode === 'cassette') {
+      const t = TAPES[tapeIdx];
+      deckImg.src = t.src;
+      deckImg.alt = lang === 'zh' ? t.nameZh : t.nameEn;
+      lcdMask.hidden = false;
+      recLed.hidden = false;
+      hotEject.hidden = false;
+      hotKnob.hidden = true;
+      ejectBtn.textContent = lang === 'zh' ? '▲ 弹出换带' : '▲ EJECT Tape';
+      codeLabel.textContent = lang === 'zh' ? t.codeZh : t.codeEn;
+      nameLabel.textContent = lang === 'zh' ? t.nameZh : t.nameEn;
+      matLabel.textContent = lang === 'zh' ? t.matZh : t.matEn;
+    } else {
+      deckImg.src = './fm-radio.webp';
+      deckImg.alt = lang === 'zh' ? '收录机 · FM 电台' : 'Audio Deck · FM Radio';
+      lcdMask.hidden = true;
+      recLed.hidden = true;
+      hotEject.hidden = true;
+      hotKnob.hidden = false;
+      ejectBtn.textContent = lang === 'zh' ? '↻ 旋转调频' : '↻ Tune Dial';
+      codeLabel.textContent = STATIONS[stationIdx];
+      nameLabel.textContent = lang === 'zh' ? 'FM 电台 · 模拟电平表' : 'FM Radio · Analog VU';
+      matLabel.textContent = lang === 'zh'
+        ? '机械翻牌走时搭配发光模拟 VU 电平表，桌面轻点橙色旋钮即可调频。'
+        : 'Split-flap local time paired with a glowing VU meter and interactive orange tuning knob.';
+    }
+  }
+
+  function triggerPrimaryAction() {
+    if (mode === 'cassette') {
+      tapeIdx = (tapeIdx + 1) % TAPES.length;
+    } else {
+      stationIdx = (stationIdx + 1) % STATIONS.length;
+    }
+    renderState(true);
+  }
+
+  ejectBtn.addEventListener('click', triggerPrimaryAction);
+  hotEject.addEventListener('click', triggerPrimaryAction);
+  hotKnob.addEventListener('click', triggerPrimaryAction);
+  modeCassette.addEventListener('click', () => { mode = 'cassette'; renderState(true); });
+  modeFm.addEventListener('click', () => { mode = 'fm'; renderState(true); });
+
+  let blink = false;
+  function tick() {
+    const now = new Date();
+    hhText.textContent = String(now.getHours()).padStart(2, '0');
+    mmText.textContent = String(now.getMinutes()).padStart(2, '0');
+    blink = !blink;
+    colonEl.classList.toggle('dim', blink);
+  }
+
+  renderState(false);
+  tick();
+  let active = true;
+  window.addEventListener('message', e => {
+    if (e.data && e.data.type === 'airport-demo-visibility') active = Boolean(e.data.active);
+  });
+  window.parent?.postMessage({ type: 'airport-demo-ready' }, '*');
+  setInterval(() => { if (active && !document.hidden) tick(); }, 1000);
+})();
+</script>
+</body>
+</html>

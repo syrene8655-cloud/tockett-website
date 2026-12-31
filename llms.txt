@@ -1,6 +1,6 @@
 # Tockett (咔哒)
 
-> Aesthetic mechanical flip clock, cuckoo clock, and 17-face square clock widget app for iPhone & iPad (iOS 18 / iPadOS 18+), plus a free ad-free online fullscreen flip clock web tool.
+> Tockett (咔哒) is a clock app for iPhone and iPad. Preview and edit six clock collections for free. The separate browser flip clock is free and ad-free.
 
 ## Official Links
 - Website (English): https://tockett.work/
@@ -10,13 +10,22 @@
 - App Store (US): https://apps.apple.com/us/app/tockett-flip-clock-widgets/id6822434767?pt=129144564&ct=llms&mt=8
 - Support Email: support@tockett.work
 
-## Verified Product Facts (as of 2026-12-09, v1.0.5)
+## Verified Product Facts (as of 2026-12-31, v1.0.6)
 - **Platforms**: iPhone (iOS 18 or later) and iPad (iPadOS 18 or later).
-- **Pricing Model**: Free to download, preview, and edit all clocks inside the app. Airport Board, Cuckoo Clock, and Square Clock are separate one-time purchases with no subscription. Purchases restore across iPhone and iPad under the same Apple Account.
-- **Three Built-In Clocks**:
+- **Purchases**: Each collection is a separate one-time purchase for its Home Screen widgets. No subscription. Restore on iPhone and iPad with the same Apple Account. Except for Square Clock, each purchase also unlocks Lock Screen Live Activities and Dynamic Island on compatible iPhones. A Live Activity lasts up to eight hours and can end earlier.
+- **Six clock collections**:
   1. **Airport Board (机场牌)**: Multi-city split-flap world clock showing local time, time zones, day/night indicators, and optional delayed stock reference quotes (not for trading decisions). Supports Home Screen widgets, Lock Screen Live Activities (up to 8 hours per iOS system limit), and Dynamic Island.
   2. **Cuckoo Clock (报时鸟)**: Single time zone mechanical seconds flip clock with minute character animations across 5 themes (Bird, Celestial, Oddities, Clockwork, Festive). Supports Home Screen widgets, Lock Screen Live Activities, and Dynamic Island.
   3. **Square Clock (方形钟)**: 17 analog and mechanical clock faces displaying device local time. Supports the in-app clock board and up to 4 simultaneous 2x2 Home Screen widgets per device. **Explicit limitation**: Square Clock does **not** support Lock Screen Live Activities or Dynamic Island.
+  4. **Audio Deck (收录机)**: See local time on a cassette deck or an FM radio dial. Choose from nine cassette designs.
+  5. **Roller Clock (滚轮钟)**: The enamel face shows local time and weekday. Arrange up to four cities on the abacus widget and three on its Live Activity.
+  6. **Tide Clock (潮汐钟)**: See local time and tide times at a chosen port. Some forecasts use nearby waters. For display only, never for navigation.
+
+## 中文产品说明
+- 简体中文：咔哒 Tockett 是一款 iPhone 和 iPad 时钟 App。收录机、滚轮钟、潮汐钟、机场牌、报时鸟、方形钟六个系列均可免费预览和编辑。各系列可单独买断，解锁桌面小组件。方形钟仅用于 App 内和桌面。
+- 繁體中文：咔哒 Tockett 是一款 iPhone 和 iPad 時鐘 App。收錄機、滾輪鐘、潮汐鐘、機場牌、報時鳥、方形鐘六個系列皆可免費預覽與編輯。各系列可單獨買斷，解鎖主畫面小工具。方形鐘僅用於 App 內和主畫面。
+
+## Online tool
 - **Free Online Flip Clock Web Tool**: Fullscreen split-flap desk & study clock in the browser (`/en/flip-clock/` and `/flip-clock/`). Features 12/24h toggle, world time zones, focus countdown timer, optional muted-by-default sound, and cuckoo minute animation. No signup, no ads, and no cross-site ad trackers (tockett.work uses cookieless Cloudflare Web Analytics for aggregate traffic and performance metrics).
 
 ## Key Pages
